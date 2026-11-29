@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ATLAS — Marg‘ilon atlasidan milliy ko‘ylaklar</title>
+  <meta name="description" content="Qo‘lda to‘qilgan xon atlas va adrasdan tikilgan milliy ko‘ylaklar. Toshkent bo‘ylab bepul yetkazib berish.">
+  <meta name="theme-color" content="#9E0B22">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Yeseva+One&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="images/margilon-klassik.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="ATLAS — bosh sahifa">
+      <svg class="brand__mark" viewBox="-12 -12 24 24" aria-hidden="true">
+        <rect x="-8" y="-8" width="16" height="16"/>
+        <rect x="-8" y="-8" width="16" height="16" transform="rotate(45)"/>
+        <circle r="3.4" class="brand__dot"/>
+      </svg>
+      <span class="brand__text">
+        <span class="brand__name">ATLAS</span>
+        <span class="brand__sub">milliy libos uyi</span>
+      </span>
+    </a>
+    <nav class="nav__links" aria-label="Asosiy menyu">
+      <a href="#kolleksiya">Kolleksiya</a>
+      <a href="#afzalliklar">Afzalliklar</a>
+      <a href="#aloqa">Aloqa</a>
+    </nav>
+    <button class="cart-btn" id="cartBtn" type="button" aria-label="Savatni ochish" aria-controls="cart" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span class="cart-btn__label">Savat</span>
+      <span class="cart-count" id="cartCount" aria-live="polite">0</span>
+    </button>
+  </header>
+
+  <main>
+    <!-- ===== Scroll stage: hero + fly-in animation ===== -->
+    <section class="stage" id="top" aria-label="Bosh sahifa">
+      <div class="stage__sticky" id="stageSticky">
+        <div class="stage__bg" aria-hidden="true">
+          <div class="stage__ikat" id="stageIkat"></div>
+          <svg class="medallion" id="medallion" viewBox="-200 -200 400 400">
+            <defs>
+              <path id="petal" d="M0 -188 C9 -174 9 -160 0 -146 C-9 -160 -9 -174 0 -188Z"/>
+            </defs>
+            <g fill="none" stroke="currentColor">
+              <circle r="196" stroke-width="1.4"/>
+              <circle r="140" stroke-width="0.8" stroke-dasharray="2 7"/>
+              <g stroke-width="1.5">
+                <rect x="-122" y="-122" width="244" height="244"/>
+                <rect x="-122" y="-122" width="244" height="244" transform="rotate(45)"/>
+              </g>
+              <circle r="100" stroke-width="1.2"/>
+              <g stroke-width="1.1">
+                <rect x="-70" y="-70" width="140" height="140" transform="rotate(22.5)"/>
+                <rect x="-70" y="-70" width="140" height="140" transform="rotate(67.5)"/>
+              </g>
+              <circle r="42" stroke-width="1"/>
+            </g>
+            <g fill="currentColor">
+              <use href="#petal"/><use href="#petal" transform="rotate(22.5)"/>
+              <use href="#petal" transform="rotate(45)"/><use href="#petal" transform="rotate(67.5)"/>
+              <use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(112.5)"/>
+              <use href="#petal" transform="rotate(135)"/><use href="#petal" transform="rotate(157.5)"/>
+              <use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(202.5)"/>
+              <use href="#petal" transform="rotate(225)"/><use href="#petal" transform="rotate(247.5)"/>
+              <use href="#petal" transform="rotate(270)"/><use href="#petal" transform="rotate(292.5)"/>
+              <use href="#petal" transform="rotate(315)"/><use href="#petal" transform="rotate(337.5)"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- butun ekran: uchib kelayotgan variantning o'zi, qizil tusda -->
+        <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+
+        <div class="fly" id="fly"></div>
+
+        <!-- asosiy ko'ylak: avval butun ekran (rasm/video), scrollda ravoq-kartochkaga aylanadi -->
+        <div class="hero-dress" id="heroDress">
+          <div class="hero-clip" id="heroClip">
+            <div class="hero-media" id="heroMedia"></div>
+          </div>
+          <svg class="hero-rim" id="heroRim" aria-hidden="true">
+            <path class="rim-outer"/>
+            <path class="rim-inner"/>
+          </svg>
+        </div>
+
+        <div class="hero-ui" id="heroUi">
+          <div class="hero-copy hero-copy--left" id="heroLeft">
+            <p class="hero-eyebrow">Marg‘ilon ustalari · 2026</p>
+            <h1 class="hero-title">Ipakdagi <em>an’ana</em></h1>
+            <p class="hero-lead">Qo‘lda to‘qilgan xon atlas — buvijonlarimiz san’ati, bugungi kun uslubida.</p>
+          </div>
+          <div class="hero-copy hero-copy--right" id="heroRight">
+            <p class="hero-label">Mavsum ko‘ylagi</p>
+            <p class="hero-product" id="heroName"></p>
+            <p class="hero-price" id="heroPrice"></p>
+            <ul class="hero-facts">
+              <li><strong>8</strong> ta yangi model</li>
+              <li>O‘lchamlar: S–XL</li>
+              <li>Toshkent bo‘ylab bepul yetkazish</li>
+            </ul>
+          </div>
+          <button class="scroll-cta" id="scrollCta" type="button">
+            <span>Kolleksiyani ko‘rish</span>
+            <span class="scroll-cta__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="caption" id="caption">
+          <h2 class="caption__title">Sakkiz naqsh&nbsp;— bitta an’ana</h2>
+          <p class="caption__text">Har bir ko‘ylak Marg‘ilonda qo‘lda bo‘yalgan va to‘qilgan atlasdan tikiladi. Ikkitasi bir xil bo‘lmaydi.</p>
+        </div>
+
+        <div class="stage__progress" aria-hidden="true"><span id="stageProgress"></span></div>
+        <div class="stage__shade" id="stageShade" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ===== Collection ===== -->
+    <section class="collection" id="kolleksiya" aria-labelledby="collectionTitle">
+      <div class="ikat-band" aria-hidden="true"></div>
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">2026 · Kuz–qish</p>
+          <h2 class="section-title" id="collectionTitle">Kolleksiya</h2>
+          <p class="section-lead">Tabiiy ipakdan to‘qilgan xon atlas va adras. O‘lchamingizni tanlang va savatga qo‘shing, qolganini o‘zimiz hal qilamiz.</p>
+        </header>
+
+        <div class="filters" role="group" aria-label="Mato turi bo‘yicha saralash">
+          <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">Hammasi</button>
+          <button class="chip" type="button" data-filter="Xon atlas" aria-pressed="false">Xon atlas</button>
+          <button class="chip" type="button" data-filter="Adras" aria-pressed="false">Adras</button>
+        </div>
+
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+
+    <!-- ===== Features ===== -->
+    <section class="features" id="afzalliklar" aria-labelledby="featuresTitle">
+      <div class="container">
+        <h2 class="section-title section-title--light" id="featuresTitle">Nega aynan ATLAS?</h2>
+        <div class="features__grid">
+          <article class="feature">
+            <svg class="feature__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 6v36M18 6v36M26 6v36M34 6v36M6 16h36M6 32h36"/></svg>
+            <h3>Qo‘lda to‘qilgan</h3>
+            <p>Matolarimiz Marg‘ilondagi oilaviy ustaxonalarda an’anaviy “abr” usulida bo‘yaladi va to‘qiladi.</p>
+          </article>
+          <article class="feature">
+            <svg class="feature__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c8 8 12 14 12 20a12 12 0 0 1-24 0c0-6 4-12 12-20Z"/><path d="M24 22v16"/></svg>
+            <h3>100% tabiiy ipak</h3>
+            <p>Xon atlas — sof ipak, adras — ipak va paxta. Teriga yoqimli, yozda salqin, qishda iliq.</p>
+          </article>
+          <article class="feature">
+            <svg class="feature__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 14h24v18H4zM28 20h9l7 7v5H28z"/><circle cx="12" cy="35" r="4"/><circle cx="36" cy="35" r="4"/></svg>
+            <h3>Tez yetkazib berish</h3>
+            <p>Toshkent bo‘ylab 1 kunda bepul, viloyatlarga 2–3 kunda. Kiyib ko‘rib, keyin to‘laysiz.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer" id="aloqa">
+    <div class="ikat-band ikat-band--thin" aria-hidden="true"></div>
+    <div class="container footer__inner">
+      <div>
+        <p class="footer__brand">ATLAS</p>
+        <p class="footer__note">Milliy libos uyi. Marg‘ilon atlasidan, mehr bilan.</p>
+      </div>
+      <div class="footer__cols">
+        <div>
+          <p class="footer__label">Aloqa</p>
+          <a href="tel:+998901234567">+998 90 123 45 67</a>
+          <a href="#">Telegram</a>
+          <a href="#">Instagram</a>
+        </div>
+        <div>
+          <p class="footer__label">Manzil</p>
+          <p>Toshkent sh., Chilonzor tumani</p>
+          <p>Har kuni 10:00–20:00</p>
+        </div>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 ATLAS. Barcha huquqlar himoyalangan.</p>
+  </footer>
+
+  <!-- ===== Cart drawer ===== -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+    <div class="cart__head">
+      <h2 id="cartTitle">Savat</h2>
+      <button class="icon-btn" id="cartClose" type="button" aria-label="Savatni yopish">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <!-- view: items -->
+    <div class="cart__view" id="cartItemsView">
+      <ul class="cart__list" id="cartList"></ul>
+      <div class="cart__empty" id="cartEmpty">
+        <p class="cart__empty-title">Savatingiz hozircha bo‘sh</p>
+        <p>Kolleksiyadan o‘zingizga yoqqan ko‘ylakni tanlang.</p>
+        <button class="btn btn--ghost" type="button" data-close-cart data-goto="kolleksiya">Kolleksiyaga o‘tish</button>
+      </div>
+      <div class="cart__foot" id="cartFoot">
+        <div class="cart__row"><span>Yetkazib berish</span><span>Bepul</span></div>
+        <div class="cart__row cart__row--total"><span>Jami</span><span id="cartTotal">0 so‘m</span></div>
+        <button class="btn btn--primary btn--block" id="toCheckout" type="button">Buyurtma berish</button>
+      </div>
+    </div>
+
+    <!-- view: checkout -->
+    <form class="cart__view checkout" id="checkoutView" hidden novalidate>
+      <button class="link-back" type="button" id="backToCart">← Savatga qaytish</button>
+      <label class="field">
+        <span>Ismingiz</span>
+        <input name="name" type="text" autocomplete="name" required placeholder="Masalan, Dilnoza">
+      </label>
+      <label class="field">
+        <span>Telefon raqam</span>
+        <input name="phone" type="tel" autocomplete="tel" inputmode="tel" required value="+998 " placeholder="+998 90 123 45 67">
+      </label>
+      <label class="field">
+        <span>Manzil</span>
+        <textarea name="address" rows="2" autocomplete="street-address" required placeholder="Shahar, ko‘cha, uy"></textarea>
+      </label>
+      <fieldset class="field field--radios">
+        <legend>To‘lov usuli</legend>
+        <label><input type="radio" name="pay" value="naqd" checked> Naqd, qabul qilganda</label>
+        <label><input type="radio" name="pay" value="karta"> Karta orqali</label>
+      </fieldset>
+      <p class="form-error" id="formError" role="alert"></p>
+      <div class="cart__row cart__row--total"><span>Jami</span><span id="checkoutTotal">0 so‘m</span></div>
+      <button class="btn btn--primary btn--block" type="submit">Buyurtmani tasdiqlash</button>
+    </form>
+
+    <!-- view: success -->
+    <div class="cart__view success" id="successView" hidden>
+      <svg class="success__mark" viewBox="-12 -12 24 24" aria-hidden="true">
+        <rect x="-8" y="-8" width="16" height="16"/>
+        <rect x="-8" y="-8" width="16" height="16" transform="rotate(45)"/>
+        <path d="M-4 0l3 3 5-6" class="success__tick"/>
+      </svg>
+      <h3>Rahmat, buyurtmangiz qabul qilindi!</h3>
+      <p>Buyurtma raqami: <strong id="orderNo"></strong></p>
+      <p>Operatorimiz 15 daqiqa ichida siz bilan bog‘lanadi.</p>
+      <button class="btn btn--ghost" type="button" data-close-cart>Yopish</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
